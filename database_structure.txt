@@ -18,8 +18,23 @@ Table users {
 Table tickets {
   id integer [primary key]
   name string
-  password string
+  entry string
   created_at timestamp
+}
+
+Table categories {
+  id integer [primary key]
+  name string
+}
+
+Table reactions {
+  id integer [primary key]
+  entry string
+}
+
+Table notes {
+  id integer [primary key]
+  entry string
 }
 
 Table posts {

@@ -9,15 +9,20 @@ Table follows {
 
 Table users {
   id integer [primary key]
-  name string
-  admin bool
+  foreName string
+  surName string
+  email string
+  phone number
+  role string
   password string
+  token string
   created_at timestamp
 }
 
 Table tickets {
   id integer [primary key]
-  name string
+  userId integer
+  title string
   entry string
   created_at timestamp
 }
@@ -27,8 +32,15 @@ Table categories {
   name string
 }
 
+Table ticket_category {
+  id integer [primary key]
+  ticket_id integer
+  category_id integer
+}
+
 Table reactions {
   id integer [primary key]
+  userId integer
   entry string
 }
 

@@ -9,8 +9,8 @@ Table follows {
 
 Table users {
   id integer [primary key]
-  foreName string
-  surName string
+  forename string
+  surname string
   email string
   phone number
   role string
@@ -21,9 +21,11 @@ Table users {
 
 Table tickets {
   id integer [primary key]
-  userId integer
+  user_id integer
+  admin_id integer
   title string
   entry string
+  status integer
   created_at timestamp
 }
 
@@ -40,12 +42,17 @@ Table ticket_category {
 
 Table reactions {
   id integer [primary key]
-  userId integer
+  admin_id integer
+  user_id integer
+  ticket_id integer
   entry string
 }
 
 Table notes {
   id integer [primary key]
+  admin_id integer
+  user_id integer
+  ticket_id integer
   entry string
 }
 
@@ -57,6 +64,10 @@ Table posts {
   status varchar
   created_at timestamp
 }
+
+Ref: tickets.id - ticket_category.ticket_id
+
+Ref: categories.id - ticket_category.category_id
 
 Ref user_posts: posts.user_id ?> users.id // many-to-one
 

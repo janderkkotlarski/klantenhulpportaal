@@ -21,6 +21,7 @@ Table tickets {
   entry string
   status integer
   created_at timestamp
+  updated_at timestamp
 }
 
 Table categories {

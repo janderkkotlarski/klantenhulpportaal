@@ -19,7 +19,7 @@ Table tickets {
   admin_id integer
   title string
   entry string
-  status integer
+  status string
   created_at timestamp
   updated_at timestamp
 }
